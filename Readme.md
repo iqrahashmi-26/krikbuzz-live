@@ -12,6 +12,12 @@ The platform combines live cricket scores, ball-by-ball updates, match predictio
 
 I developed the frontend, backend, database integration, authentication system, real-time communication and application deployment.
 
+## Live Application
+
+**Live Website:** https://krikbuzz-live-ki08.onrender.com
+
+**GitHub Repository:** https://github.com/iqrahashmi-26/krikbuzz-live
+
 ## Features
 
 ### Fan Features
@@ -36,6 +42,7 @@ Admin access is restricted to authorised accounts.
 The application supports two user roles: Fan and Admin.
 
 ### 1. Fan Login
+
 1. Open the live application.
 2. Click **Sign Up**.
 3. Register using your full name, email address and password.
@@ -52,6 +59,7 @@ Use the following Demo Admin account to test the Admin functionality:
 - **Password:** `John1234`
 
 **How to access the Admin Panel:**
+
 1. Open the live application.
 2. Navigate to the Login page.
 3. Select **Admin Login**.
