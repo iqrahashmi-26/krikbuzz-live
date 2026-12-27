@@ -73,7 +73,7 @@ function MatchDetails() {
                     : 0;
 
                 // Connect to live match updates
-                socket = io("http://localhost:5000", {
+                socket = io("/", {
                     path: "/ws",
                     query: {
                         matchId: id,

@@ -1,6 +1,8 @@
+
 const express = require("express");
 const cors = require("cors");
 const http = require("http");
+const path = require("path");
 const { Server } = require("socket.io");
 
 require("dotenv").config();
@@ -15,20 +17,6 @@ const predictionRoutes = require("./routes/predictionRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const askMatchRoutes = require("./routes/askMatchRoutes");
 const cricketRoutes = require("./routes/cricketRoutes");
-const path = require("path");
-// Serve React frontend
-const frontendPath = path.join(__dirname, "../frontend/dist");
-
-app.use(express.static(frontendPath));
-
-// Handle frontend routes
-app.use((req, res, next) => {
-    if (req.method !== "GET" || req.path.startsWith("/api/") || req.path.startsWith("/ws")) {
-        return next();
-    }
-
-    res.sendFile(path.join(frontendPath, "index.html"));
-});
 
 const app = express();
 
@@ -63,6 +51,29 @@ app.use("/api/matches", predictionRoutes);
 app.use("/api/matches", chatRoutes);
 app.use("/api/matches", askMatchRoutes);
 app.use("/api/cricket", cricketRoutes);
+
+// Serve React frontend
+const frontendPath = path.join(__dirname, "../frontend/dist");
+
+app.use(express.static(frontendPath));
+
+// Handle React frontend routes
+app.use((req, res, next) => {
+    if (
+        req.method !== "GET" ||
+        req.path.startsWith("/api/") ||
+        req.path.startsWith("/ws")
+    ) {
+        return next();
+    }
+
+    res.sendFile(
+        path.join(frontendPath, "index.html"),
+        (err) => {
+            if (err) next(err);
+        }
+    );
+});
 
 // WebSocket connection
 io.on("connection", async (socket) => {
