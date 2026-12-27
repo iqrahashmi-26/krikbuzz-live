@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -7,7 +6,15 @@ const {
     createMatch
 } = require("../controllers/matchController");
 
+const {
+    protect,
+    adminOnly
+} = require("../middleware/authMiddleware");
+
+// Everyone can view matches
 router.get("/", getMatches);
-router.post("/", createMatch);
+
+// Only admins can create matches
+router.post("/", protect, adminOnly, createMatch);
 
 module.exports = router;

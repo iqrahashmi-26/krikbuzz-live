@@ -1,15 +1,51 @@
-
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Trophy, LogOut, User } from "lucide-react";
+import {
+    Trophy,
+    LogOut,
+    User,
+    ShieldCheck
+} from "lucide-react";
 
 function Navbar() {
     const navigate = useNavigate();
-    const token = localStorage.getItem("token");
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+
+    const [token, setToken] = useState(
+        () => localStorage.getItem("token")
+    );
+
+    const [user, setUser] = useState(() =>
+        JSON.parse(localStorage.getItem("user") || "null")
+    );
+
+    useEffect(() => {
+        const updateAuth = () => {
+            setToken(localStorage.getItem("token"));
+
+            try {
+                setUser(
+                    JSON.parse(localStorage.getItem("user") || "null")
+                );
+            } catch {
+                setUser(null);
+            }
+        };
+
+        window.addEventListener("authChanged", updateAuth);
+        window.addEventListener("storage", updateAuth);
+
+        return () => {
+            window.removeEventListener("authChanged", updateAuth);
+            window.removeEventListener("storage", updateAuth);
+        };
+    }, []);
 
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
+
+        window.dispatchEvent(new Event("authChanged"));
+
         navigate("/login");
     };
 
@@ -45,13 +81,13 @@ function Navbar() {
             </div>
 
             <div className="nav-actions">
+
                 {token ? (
                     <>
                         <span className="nav-user">
-                            <User size={16} />
-                            {user?.name || "Fan"}
+                            <User size={17} />
+                            {user?.name || "User"}
                         </span>
-
                         <button
                             className="logout-btn"
                             onClick={handleLogout}
@@ -65,6 +101,7 @@ function Navbar() {
                         Login
                     </Link>
                 )}
+
             </div>
 
         </nav>
@@ -72,5 +109,3 @@ function Navbar() {
 }
 
 export default Navbar;
-
-

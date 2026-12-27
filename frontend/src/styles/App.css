@@ -1618,3 +1618,36 @@ button {
 .match-action-buttons .hero-btn {
     text-decoration: none;
 }
+.auth-role-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0 12px;
+}
+
+.auth-role-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.auth-role-option.active {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.10);
+    color: #16a34a;
+}
+
+.auth-mode-description {
+    font-size: 13px;
+    margin-bottom: 18px;
+    text-align: center;
+}
