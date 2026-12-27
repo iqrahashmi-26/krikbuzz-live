@@ -15,6 +15,20 @@ const predictionRoutes = require("./routes/predictionRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const askMatchRoutes = require("./routes/askMatchRoutes");
 const cricketRoutes = require("./routes/cricketRoutes");
+const path = require("path");
+// Serve React frontend
+const frontendPath = path.join(__dirname, "../frontend/dist");
+
+app.use(express.static(frontendPath));
+
+// Handle frontend routes
+app.use((req, res, next) => {
+    if (req.method !== "GET" || req.path.startsWith("/api/") || req.path.startsWith("/ws")) {
+        return next();
+    }
+
+    res.sendFile(path.join(frontendPath, "index.html"));
+});
 
 const app = express();
 
