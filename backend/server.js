@@ -6,7 +6,7 @@ const path = require("path");
 const { Server } = require("socket.io");
 
 require("dotenv").config();
-console.log("MONGO_URI exists:", !!process.env.MONGO_URI);
+console.log("MONGO_URI:", process.env.MONGO_URI ? "FOUND" : "MISSING");
 
 const connectDB = require("./config/db");
 const Ball = require("./models/Ball");
