@@ -5,7 +5,7 @@ import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
-import MatchDetails from "./pages/matchDetails";
+import MatchDetails from "./pages/MatchDetails";
 import Predictions from "./pages/Predictions";
 import Leaderboard from "./pages/Leaderboard";
 import GlobalLeaderboard from "./pages/GlobalLeaderboard";
